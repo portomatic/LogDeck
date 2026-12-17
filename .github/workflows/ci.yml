@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-latest') && 't5aws-xcode27' || 't5aws-no-runner' }}
     timeout-minutes: 40
     defaults:
       run:
