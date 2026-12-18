@@ -1,6 +1,7 @@
 name: ci
 
 on:
+  workflow_dispatch: {}
   pull_request:
   push:
     branches: [main]
@@ -18,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-latest') && 't5host-3cc5c8f57665dbf47c36-0' || 't5host-3cc5c8f57665dbf47c36-parked' }}"
     timeout-minutes: 40
     defaults:
       run:
